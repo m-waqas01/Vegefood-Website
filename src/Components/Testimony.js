@@ -1,5 +1,4 @@
-import React from "react";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import Slider from "react-slick";
 import { FaQuoteLeft } from "react-icons/fa";
 import "slick-carousel/slick/slick.css";
@@ -7,6 +6,7 @@ import "slick-carousel/slick/slick-theme.css";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
+// ✅ Testimonial Data
 const testimonials = [
   {
     id: 1,
@@ -45,13 +45,50 @@ const testimonials = [
   },
 ];
 
+// ✅ Testimonial Card Component
+const TestimonialCard = ({ testimonial }) => {
+  return (
+    <div className="px-2 sm:px-4">
+      <div className="flex items-stretch relative">
+        {/* Left Vertical Line (hidden on mobile for cleaner look) */}
+        <div className="relative h-20 sm:h-28 mt-16 sm:mt-24 ml-2 sm:ml-4 hidden sm:block">
+          <div className="absolute left-1/2 -translate-x-1/2 h-full w-[2px] bg-gray-300"></div>
+          <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-[3px] h-8 bg-[#82ae46]"></div>
+        </div>
+
+        {/* Testimonial Content */}
+        <div className="flex-1 text-center">
+          {/* User Image */}
+          <div
+            className="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full bg-center bg-cover mb-4 sm:mb-6 relative"
+            style={{ backgroundImage: `url(${testimonial.img})` }}
+          >
+            <span className="absolute -bottom-0 -right-0 bg-white text-[#82ae46] w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center rounded-full">
+              <FaQuoteLeft size={14} />
+            </span>
+          </div>
+
+          {/* Testimonial Text */}
+          <p className="text-gray-600 italic mb-4 sm:mb-6 px-4 sm:px-8 text-sm sm:text-base">
+            "{testimonial.text}"
+          </p>
+          <p className="font-semibold text-base sm:text-lg">
+            {testimonial.name}
+          </p>
+          <p className="text-xs sm:text-sm text-gray-500 mb-10 sm:mb-16">
+            {testimonial.position}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const TestimonialCarousel = () => {
   useEffect(() => {
-    AOS.init({
-      duration: 1000, // animation duration
-      once: true, // whether animation should happen only once
-    });
+    AOS.init({ duration: 1000, once: true });
   }, []);
+
   const settings = {
     dots: true,
     infinite: true,
@@ -64,21 +101,11 @@ const TestimonialCarousel = () => {
     autoplaySpeed: 3000,
     swipeToSlide: true,
     responsive: [
+      { breakpoint: 1280, settings: { slidesToShow: 2, centerMode: false } },
+      { breakpoint: 768, settings: { slidesToShow: 1, centerMode: false } },
       {
-        breakpoint: 1280, // large screens
-        settings: { slidesToShow: 2, centerMode: false },
-      },
-      {
-        breakpoint: 768, // tablets
-        settings: { slidesToShow: 1, centerMode: false },
-      },
-      {
-        breakpoint: 480, // small mobiles
-        settings: {
-          slidesToShow: 1,
-          centerMode: false,
-          arrows: false, // hide arrows on very small screens
-        },
+        breakpoint: 480,
+        settings: { slidesToShow: 1, centerMode: false, arrows: false },
       },
     ],
     appendDots: (dots) => (
@@ -98,6 +125,7 @@ const TestimonialCarousel = () => {
         data-aos="fade-up"
         data-aos-delay="100"
       >
+        {/* Section Header */}
         <p className="text-[#82ae46] font-serif text-center mb-4 sm:mb-6 text-sm sm:text-base">
           Testimony
         </p>
@@ -107,46 +135,13 @@ const TestimonialCarousel = () => {
         <p className="text-center text-gray-400 text-sm sm:text-base max-w-2xl mx-auto mb-10 sm:mb-12">
           Far far away, behind the word mountains, far from the countries
           Vokalia and Consonantia, there live the blind texts. Separated they
-          live in
+          live in.
         </p>
 
+        {/* ✅ Testimonial Slider */}
         <Slider {...settings}>
           {testimonials.map((t) => (
-            <div key={t.id} className="px-2 sm:px-4">
-              <div className="flex items-stretch relative">
-                {/* Left Green Line (hidden on small screens for cleaner look) */}
-                <div className="relative h-20 sm:h-28 mt-16 sm:mt-24 ml-2 sm:ml-4 hidden sm:block">
-                  <div className="absolute left-1/2 -translate-x-1/2 h-full w-[2px] bg-gray-300"></div>
-                  <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-[3px] h-8 bg-[#82ae46]"></div>
-                </div>
-
-                {/* Testimonial Content */}
-                <div className="flex-1 text-center">
-                  {/* User Image */}
-                  <div
-                    className="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full bg-center bg-cover mb-4 sm:mb-6 relative"
-                    style={{
-                      backgroundImage: `url(${t.img})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }}
-                  >
-                    <span className="absolute -bottom-0 -right-0 bg-white text-[#82ae46] w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center rounded-full">
-                      <FaQuoteLeft size={14} />
-                    </span>
-                  </div>
-
-                  {/* Testimonial Text */}
-                  <p className="text-gray-600 italic mb-4 sm:mb-6 px-4 sm:px-8 text-sm sm:text-base">
-                    "{t.text}"
-                  </p>
-                  <p className="font-semibold text-base sm:text-lg">{t.name}</p>
-                  <p className="text-xs sm:text-sm text-gray-500 mb-10 sm:mb-16">
-                    {t.position}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <TestimonialCard key={t.id} testimonial={t} />
           ))}
         </Slider>
       </div>

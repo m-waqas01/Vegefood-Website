@@ -14,11 +14,11 @@ const products = [
   { name: "Onion", img: "/img/product-6.jpg", price: 1.9 },
 ];
 
-/*  Wishlist Row Component */
+/* Wishlist Row */
 const WishlistRow = ({ product }) => (
-  <div className="flex flex-col md:flex-row items-center md:gap-6 gap-4 p-6 border-b border-gray-200">
+  <div className="flex items-center gap-6 p-6 border-b border-gray-200 min-w-[900px]">
     {/* Remove Button */}
-    <button className="flex justify-center items-center w-10 h-10 border border-gray-400 rounded-sm hover:bg-red-500 hover:text-white self-start md:self-center">
+    <button className="flex justify-center items-center w-10 h-10 border border-gray-400 rounded-sm hover:bg-red-500 hover:text-white">
       <IoIosClose className="text-xl" />
     </button>
 
@@ -26,26 +26,23 @@ const WishlistRow = ({ product }) => (
     <img
       src={product.img}
       alt={product.name}
-      className="w-24 h-24 object-cover md:ml-12"
+      className="w-24 h-24 object-cover ml-4"
     />
 
     {/* Description */}
-    <div className="text-center md:text-left md:w-80">
+    <div className="w-80">
       <h2 className="font-semibold">{product.name}</h2>
       <p className="text-gray-400 text-sm">
         Far far away, behind the word mountains, far from the countries
       </p>
     </div>
 
-    {/* Spacer */}
-    <div className="hidden md:flex flex-1"></div>
+    <div className="flex-1"></div>
 
     {/* Price / Quantity / Total */}
-    <div className="flex flex-col md:flex-row gap-2 md:gap-0 w-full md:w-auto justify-between text-center md:text-left">
-      <p className="md:w-32">${product.price.toFixed(2)}</p>
-      <p className="md:w-32">1</p>
-      <p className="md:w-32">${product.price.toFixed(2)}</p>
-    </div>
+    <p className="w-32 text-center">${product.price.toFixed(2)}</p>
+    <p className="w-32 text-center">1</p>
+    <p className="w-32 text-center">${product.price.toFixed(2)}</p>
   </div>
 );
 
@@ -61,8 +58,8 @@ const Wishlist = () => {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url(/img/bg_1.jpg)" }}
-        ></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/60"></div>
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/60" />
 
         <div
           className="relative z-10 flex flex-col items-center justify-center min-h-[50vh] sm:min-h-screen px-4 text-center uppercase"
@@ -86,14 +83,14 @@ const Wishlist = () => {
 
       {/* Wishlist Section */}
       <section className="p-4 sm:p-8 lg:p-12" data-aos="fade-up">
-        {/* Scrollable wrapper on small screens */}
+        {/* Scrollable wrapper */}
         <div className="overflow-x-auto">
-          <div className="min-w-full lg:min-w-full">
+          <div className="min-w-[900px]">
             {/* Table Header */}
-            <div className="md:flex bg-[#82ae46] text-white font-semibold py-4 px-6">
+            <div className="flex bg-[#82ae46] text-white font-semibold py-4 px-6 min-w-[900px]">
               <div className="w-12"></div>
-              <div className="w-40 ml-12">Product</div>
-              <div className="w-80 text-center">Description</div>
+              <div className="w-40 ml-4">Product</div>
+              <div className="w-80">Description</div>
               <div className="flex-1"></div>
               <div className="w-32 text-center">Price</div>
               <div className="w-32 text-center">Quantity</div>
